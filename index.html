@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TASK — Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display + DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== BACKGROUND DECORATION ===== -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- ===== MAIN WRAPPER ===== -->
+  <main class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-eyebrow">
+        <span class="dot"></span>
+        <span class="eyebrow-text">TO-DO LIST MANAGER</span>
+        <span class="dot"></span>
+      </div>
+      <h1 class="app-title">Taskify</h1>
+      <p class="app-subtitle">Build your daily momentum</p>
+    </header>
+
+    <!-- INPUT SECTION -->
+    <section class="input-section" aria-label="Add new task">
+      <div class="input-row">
+        <input
+          type="text"
+          id="taskInput"
+          class="task-input"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          aria-label="New task text"
+          autocomplete="off"
+        />
+        <button id="addBtn" class="add-btn" aria-label="Add task">
+          <span class="add-btn-icon" aria-hidden="true">+</span>
+          <span class="add-btn-label">Add</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <nav class="filter-bar" aria-label="Task filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="active">Active</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button id="clearCompletedBtn" class="clear-btn" aria-label="Clear completed tasks">
+        Clear done
+      </button>
+    </nav>
+
+    <!-- TASK LIST -->
+    <section class="task-section" aria-label="Task list">
+
+      <!-- Empty state (shown when no tasks match filter) -->
+      <div class="empty-state" id="emptyState" aria-live="polite">
+        <div class="empty-icon" aria-hidden="true">◎</div>
+        <p class="empty-title">Nothing here yet.</p>
+        <p class="empty-sub">Add a task above to get started.</p>
+      </div>
+
+      <!-- The actual task list -->
+      <ul class="task-list" id="taskList" aria-label="Tasks" role="list"></ul>
+
+    </section>
+
+    <!-- FOOTER / STATS -->
+    <footer class="app-footer">
+      <div id="statsCounter" class="stats-counter" aria-live="polite">
+        <span class="stat-item"><span id="countAll" class="stat-number">0</span> all</span>
+        <span class="stat-divider">/</span>
+        <span class="stat-item"><span id="countActive" class="stat-number">0</span> active</span>
+        <span class="stat-divider">/</span>
+        <span class="stat-item"><span id="countCompleted" class="stat-number">0</span> completed</span>
+      </div>
+      <span class="footer-brand">TASKO &copy; 2026</span>
+    </footer>
+
+  </main>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Custom Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal" aria-hidden="true" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <h2 class="modal-title" id="modalTitle">Confirm Action</h2>
+      <p class="modal-message" id="modalMessage">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button class="modal-btn cancel-btn" id="modalCancelBtn">Cancel</button>
+        <button class="modal-btn confirm-btn" id="modalConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
